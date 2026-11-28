@@ -1,0 +1,433 @@
+{
+ "k": 8,
+ "n_questions": 36,
+ "n_chunks": 110,
+ "baseline_strict": {
+  "plain": {
+   "recall": 0.9583333333333334,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6861111111111111,
+   "ndcg": 0.7528462897689792,
+   "comp": 0.8150205535973605,
+   "n": 36
+  },
+  "hyde": {
+   "recall": 0.9444444444444444,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6722222222222222,
+   "ndcg": 0.7376268373746337,
+   "comp": 0.8007324956568346,
+   "n": 36
+  }
+ },
+ "baseline_lenient": {
+  "plain": {
+   "recall": 1.0,
+   "hit": 1.0,
+   "mrr": 0.7833333333333333,
+   "ndcg": 0.839146174600477,
+   "comp": 0.8867438523801431,
+   "n": 36
+  },
+  "hyde": {
+   "recall": 0.9861111111111112,
+   "hit": 1.0,
+   "mrr": 0.7847222222222222,
+   "ndcg": 0.8351816351779547,
+   "comp": 0.8804156016644975,
+   "n": 36
+  }
+ },
+ "hyde_vs_plain": {
+  "diff": -0.014288057940525865,
+  "lo": -0.05324834476003651,
+  "hi": 0.021890673816446382,
+  "p_not_better": 0.76375
+ },
+ "cv": {
+  "folds": [
+   {
+    "train": 18,
+    "test": 18,
+    "tuned": {
+     "use_hyde": false,
+     "dense_weight": 2.0,
+     "rrf_k": 30,
+     "bm25_k1": 0.9,
+     "graph_hops": 0
+    },
+    "train_score": 0.9267904004688877,
+    "test_default": 0.7946359960755812,
+    "test_tuned": 0.7845950479717637
+   },
+   {
+    "train": 18,
+    "test": 18,
+    "tuned": {
+     "dense_weight": 0.75,
+     "sparse_top_k": 10,
+     "hyde_blend_alpha": 0.85
+    },
+    "train_score": 0.8312279699959233,
+    "test_default": 0.8068289952380879,
+    "test_tuned": 0.816749894556534
+   }
+  ],
+  "paired": {
+   "diff": -6.002439268568293e-05,
+   "lo": -0.047694892419229244,
+   "hi": 0.04633556077172789,
+   "p_not_better": 0.50425
+  },
+  "n": 36
+ },
+ "tuned_full": {
+  "dense_weight": 1.5,
+  "sparse_weight": 0.5,
+  "graph_hops": 0,
+  "image_weight": 0.0,
+  "bm25_k1": 1.2
+ },
+ "causes": {
+  "candidate_ranked_below_k": 3
+ },
+ "gold_audit": [
+  {
+   "severity": "medium",
+   "code": "file_level_relevance",
+   "message": "3/40 evidence items are file-level: ANY chunk of the right file counts, so recall and hit@k are inflated and cannot tell a right chunk from a wrong one. Add `phrases` to each item.",
+   "ids": [
+    "q34",
+    "q35",
+    "q36"
+   ]
+  },
+  {
+   "severity": "medium",
+   "code": "small_sample",
+   "message": "36 questions: a 95% interval on a score near 0.8 is about \u00b10.13, so differences smaller than ~0.26 between configurations are indistinguishable from noise. Grow the set before trusting fine-grained tuning.",
+   "ids": []
+  },
+  {
+   "severity": "medium",
+   "code": "thin_categories",
+   "message": "categories with < 5 questions give per-category numbers that mean little: fact (2), identifier (4), image (3), multihop (3), numeric (3)",
+   "ids": []
+  },
+  {
+   "severity": "low",
+   "code": "lexical_leakage",
+   "message": "7 questions reuse almost every content word of their evidence, so BM25 solves them trivially and they say little about semantic / HyDE retrieval",
+   "ids": [
+    "q08",
+    "q16",
+    "q19",
+    "q20",
+    "q24",
+    "q25",
+    "q26"
+   ]
+  },
+  {
+   "severity": "info",
+   "code": "reference_answers",
+   "message": "5/36 questions have a reference answer (answer-quality KPIs such as WER need one)",
+   "ids": []
+  },
+  {
+   "severity": "info",
+   "code": "no_negative_questions",
+   "message": "no unanswerable / out-of-corpus questions, so false-positive retrieval and abstention cannot be measured",
+   "ids": []
+  }
+ ],
+ "recommendations": [
+  {
+   "priority": 1,
+   "title": "Make the golden set chunk-aware",
+   "why": "3/40 evidence items are file-level: ANY chunk of the right file counts, so recall and hit@k are inflated and cannot tell a right chunk from a wrong one. Add `phrases` to each item. Strict scoring lowers mean recall@8 from 0.99 (file-level) to 0.94.",
+   "action": "Add `evidence: [{sources, phrases}]` to every question (phrases survive re-chunking).",
+   "confidence": "high"
+  },
+  {
+   "priority": 2,
+   "title": "Grow the golden set",
+   "why": "36 questions: a 95% interval on a score near 0.8 is about \u00b10.13, so differences smaller than ~0.26 between configurations are indistinguishable from noise. Grow the set before trusting fine-grained tuning.",
+   "action": "Add questions per category (target \u2265 8 each, \u2265 60 total) incl. paraphrases, multi-hop, identifiers, images and negatives.",
+   "confidence": "high"
+  },
+  {
+   "priority": 2,
+   "title": "Keep default retrieval hyperparameters",
+   "why": "Held-out gain from tuning is -0.000 (95% CI -0.048..+0.046, n=36): indistinguishable from noise. Any single-parameter 'winner' in the sensitivity tables is likely noise.",
+   "action": "Do not change defaults on this evidence; grow the golden set first.",
+   "confidence": "high"
+  },
+  {
+   "priority": 2,
+   "title": "HyDE shows no measurable retrieval effect",
+   "why": "HyDE vs plain: -0.014 composite (95% CI -0.053..+0.022) - not distinguishable from zero. It adds ~2.9s and ~600 tokens ($0.0002) per question. Hybrid BM25+entity retrieval already handles this small, lexically close corpus.",
+   "action": "Decide on cost/latency grounds; re-test on a larger corpus before drawing conclusions.",
+   "confidence": "medium"
+  },
+  {
+   "priority": 2,
+   "title": "Hyperparameter audit: dense_top_k=20 / sparse_top_k=20 are 18% / 18% of the 110-chunk corpus\u2026",
+   "why": "dense_top_k=20 / sparse_top_k=20 are 18% / 18% of the 110-chunk corpus: candidate recall is nearly exhaustive here, so results will NOT transfer to a corpus 100x larger. Re-run the triage on a bigger corpus before trusting retrieval-depth tuning.",
+   "action": "See message.",
+   "confidence": "medium"
+  },
+  {
+   "priority": 3,
+   "title": "Relevant chunk is retrieved but ranked below k (3 items)",
+   "why": "Failure cause counted over all missed evidence items.",
+   "action": "Tune fusion: weights (dense vs sparse), rrf_k, or add a reranker.",
+   "confidence": "medium"
+  }
+ ],
+ "chunk_sweep": [
+  {
+   "param": "max_chunk_tokens",
+   "value": 128,
+   "chunks": 174,
+   "recall": 0.9166666666666666,
+   "hit": 0.9444444444444444,
+   "mrr": 0.6365740740740741,
+   "ndcg": 0.7022980125262678,
+   "comp": 0.7683282926467693,
+   "n": 36,
+   "diff": -0.03240420301006533,
+   "lo": -0.10432674430253462,
+   "hi": 0.03742583840667605,
+   "significant": false
+  },
+  {
+   "param": "max_chunk_tokens",
+   "value": 192,
+   "chunks": 129,
+   "recall": 0.9583333333333334,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6768518518518518,
+   "ndcg": 0.7459236886987998,
+   "comp": 0.8101659954985289,
+   "n": 36,
+   "diff": 0.009433499841694249,
+   "lo": -0.029455389047194636,
+   "hi": 0.05022491413817823,
+   "significant": false
+  },
+  {
+   "param": "max_chunk_tokens",
+   "value": 384,
+   "chunks": 98,
+   "recall": 0.9444444444444444,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6907407407407408,
+   "ndcg": 0.7515157262635227,
+   "comp": 0.8104547178790569,
+   "n": 36,
+   "diff": 0.009722222222222222,
+   "lo": 0.0,
+   "hi": 0.02916666666666666,
+   "significant": false
+  },
+  {
+   "param": "semantic_breakpoint_percentile",
+   "value": 75,
+   "chunks": 111,
+   "recall": 0.9444444444444444,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6513888888888889,
+   "ndcg": 0.7218122973211168,
+   "comp": 0.7897381336407796,
+   "n": 36,
+   "diff": -0.010994362016055057,
+   "lo": -0.042443340398990836,
+   "hi": 0.019444444444444445,
+   "significant": false
+  },
+  {
+   "param": "semantic_breakpoint_percentile",
+   "value": 85,
+   "chunks": 111,
+   "recall": 0.9444444444444444,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6513888888888889,
+   "ndcg": 0.7218122973211168,
+   "comp": 0.7897381336407796,
+   "n": 36,
+   "diff": -0.010994362016055057,
+   "lo": -0.042443340398990836,
+   "hi": 0.019444444444444445,
+   "significant": false
+  },
+  {
+   "param": "semantic_breakpoint_percentile",
+   "value": 95,
+   "chunks": 110,
+   "recall": 0.9444444444444444,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6722222222222222,
+   "ndcg": 0.7376268373746337,
+   "comp": 0.8007324956568346,
+   "n": 36,
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "significant": false
+  },
+  {
+   "param": "overlap_tokens",
+   "value": 0,
+   "chunks": 110,
+   "recall": 0.9166666666666666,
+   "hit": 0.9444444444444444,
+   "mrr": 0.6027777777777777,
+   "ndcg": 0.6792361482011098,
+   "comp": 0.751270844460333,
+   "n": 36,
+   "diff": -0.04946165119650164,
+   "lo": -0.10325145304297562,
+   "hi": -0.0035851003898325472,
+   "significant": true
+  },
+  {
+   "param": "overlap_tokens",
+   "value": 64,
+   "chunks": 110,
+   "recall": 0.9722222222222222,
+   "hit": 1.0,
+   "mrr": 0.7407407407407408,
+   "ndcg": 0.7899916498486097,
+   "comp": 0.848108606065694,
+   "n": 36,
+   "diff": 0.04737611040885947,
+   "lo": -0.004384473616588778,
+   "hi": 0.10888517828584215,
+   "significant": false
+  },
+  {
+   "param": "entity_aware",
+   "value": false,
+   "chunks": 128,
+   "recall": 0.9583333333333334,
+   "hit": 0.9722222222222222,
+   "mrr": 0.6953703703703704,
+   "ndcg": 0.7598125775876886,
+   "comp": 0.819888217720751,
+   "n": 36,
+   "diff": 0.01915572206391647,
+   "lo": 0.0,
+   "hi": 0.04526497380087616,
+   "significant": false
+  },
+  {
+   "param": "min_chunk_tokens",
+   "value": 32,
+   "chunks": 136,
+   "recall": 0.875,
+   "hit": 0.8888888888888888,
+   "mrr": 0.6277777777777778,
+   "ndcg": 0.6873633808610862,
+   "comp": 0.7445423475916592,
+   "n": 36,
+   "diff": -0.05619014806517539,
+   "lo": -0.14774478478933264,
+   "hi": 0.02752162060723692,
+   "significant": false
+  },
+  {
+   "param": "min_chunk_tokens",
+   "value": 96,
+   "chunks": 102,
+   "recall": 0.9861111111111112,
+   "hit": 1.0,
+   "mrr": 0.6763888888888889,
+   "ndcg": 0.7537572096835814,
+   "comp": 0.8234882740161855,
+   "n": 36,
+   "diff": 0.022755778359350942,
+   "lo": -0.028663269622739757,
+   "hi": 0.08148786137832503,
+   "significant": false
+  }
+ ],
+ "per_question": {
+  "plain": {
+   "q01": 1.0,
+   "q02": 1.0,
+   "q03": 0.7392789260714373,
+   "q04": 1.0,
+   "q05": 1.0,
+   "q06": 1.0,
+   "q07": 0.5760558421703625,
+   "q08": 1.0,
+   "q09": 1.0,
+   "q10": 0.7392789260714373,
+   "q11": 1.0,
+   "q12": 0.7392789260714373,
+   "q13": 1.0,
+   "q14": 1.0,
+   "q15": 1.0,
+   "q16": 0.65,
+   "q17": 0.0,
+   "q18": 0.604202967422018,
+   "q19": 1.0,
+   "q20": 1.0,
+   "q21": 1.0,
+   "q22": 0.604202967422018,
+   "q23": 0.7392789260714373,
+   "q24": 0.7392789260714373,
+   "q25": 1.0,
+   "q26": 0.7392789260714373,
+   "q27": 0.7452762789421398,
+   "q28": 0.7392789260714373,
+   "q29": 0.65,
+   "q30": 0.5568621561324066,
+   "q31": 0.46605584217036244,
+   "q32": 0.6631313927456076,
+   "q33": 0.65,
+   "q34": 1.0,
+   "q35": 1.0,
+   "q36": 1.0
+  },
+  "hyde": {
+   "q01": 1.0,
+   "q02": 1.0,
+   "q03": 1.0,
+   "q04": 0.7392789260714373,
+   "q05": 1.0,
+   "q06": 0.7392789260714373,
+   "q07": 0.65,
+   "q08": 1.0,
+   "q09": 1.0,
+   "q10": 0.7392789260714373,
+   "q11": 1.0,
+   "q12": 0.7392789260714373,
+   "q13": 1.0,
+   "q14": 1.0,
+   "q15": 0.65,
+   "q16": 0.7392789260714373,
+   "q17": 0.0,
+   "q18": 0.65,
+   "q19": 1.0,
+   "q20": 1.0,
+   "q21": 1.0,
+   "q22": 0.5760558421703625,
+   "q23": 0.65,
+   "q24": 0.7392789260714373,
+   "q25": 1.0,
+   "q26": 0.7392789260714373,
+   "q27": 0.7452762789421398,
+   "q28": 1.0,
+   "q29": 0.7392789260714373,
+   "q30": 0.5568621561324066,
+   "q31": 0.3919720789148187,
+   "q32": 0.3919720789148187,
+   "q33": 0.65,
+   "q34": 1.0,
+   "q35": 1.0,
+   "q36": 1.0
+  }
+ }
+}

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinCrime HyDE RAG</title>
+<style>
+  :root {
+    color-scheme: light;
+    --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --base:#c2c2c2;
+    --border:rgba(11,11,11,.10); --good-text:#006c10; --critical:#dc3c3d; --warning:#fbb315; --accent-wash:rgba(37,125,224,.08);
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) {
+      color-scheme: dark;
+      --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --base:#474747;
+      --border:rgba(255,255,255,.10); --good-text:#53c556; --accent-wash:rgba(51,140,237,.14);
+      --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --base:#474747;
+    --border:rgba(255,255,255,.10); --good-text:#53c556; --accent-wash:rgba(51,140,237,.14);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 20px; background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:5; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  .pill { font-size:12px; color:var(--ink2); border:1px solid var(--border); border-radius:999px; padding:2px 10px; }
+  .pill.ok::before { content:"● "; color:var(--s6); } .pill.bad::before { content:"● "; color:var(--critical); }
+  .spacer { flex:1; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--border); background:var(--surface); color:var(--ink); border-radius:6px; padding:6px 12px; }
+  button:hover:not(:disabled) { background:var(--accent-wash); }
+  button.primary { background:var(--s1); border-color:var(--s1); color:#fff; font-weight:600; }
+  button.primary:hover:not(:disabled) { filter:brightness(1.08); background:var(--s1); }
+  button:disabled { opacity:.5; cursor:wait; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline:2px solid var(--s1); outline-offset:2px; }
+  .layout { display:grid; grid-template-columns:380px minmax(0,1fr); gap:16px; padding:16px 20px; align-items:start; }
+  @media (max-width: 980px) { .layout { grid-template-columns:1fr; } }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink2); margin:0 0 10px; font-weight:600; }
+  .side { position:sticky; top:58px; max-height:calc(100vh - 74px); overflow:auto; padding-right:4px; }
+  details.group { border-top:1px solid var(--grid); padding:6px 0; }
+  details.group:first-of-type { border-top:0; }
+  details.group > summary { cursor:pointer; font-weight:600; padding:4px 0; }
+  .param { padding:6px 0 8px; }
+  .param .row { display:flex; align-items:center; gap:8px; }
+  .param label { flex:1; font-size:12.5px; font-family:ui-monospace,Menlo,Consolas,monospace; }
+  .param .help { font-size:12px; color:var(--ink2); margin-top:2px; }
+  .param input[type=range] { width:100%; accent-color:var(--s1); }
+  .param input[type=number], .param select { width:92px; padding:3px 6px; background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:5px; font:inherit; }
+  .param select { width:auto; max-width:170px; }
+  .badge { font-size:10.5px; border:1px solid var(--border); border-radius:4px; padding:0 5px; color:var(--ink2); white-space:nowrap; }
+  .badge.ingest { border-color:var(--s2); color:var(--s2); }
+  .mod { color:var(--s1); font-weight:700; visibility:hidden; } .mod.on { visibility:visible; }
+  .banner { border:1px solid var(--warning); background:rgba(251,179,21,.12); border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:12.5px; }
+  textarea { width:100%; background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:6px; padding:8px; font:inherit; resize:vertical; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .chip { font-size:12px; border:1px solid var(--border); border-radius:999px; padding:2px 10px; background:var(--surface); }
+  .controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  /* KPI tiles */
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+  .tile { border:1px solid var(--border); border-radius:10px; padding:12px 14px; background:var(--surface); }
+  .tile .label { font-size:12px; color:var(--ink2); }
+  .tile .value { font-size:28px; font-weight:600; line-height:1.15; margin:2px 0; }
+  .tile .value small { font-size:14px; font-weight:500; color:var(--ink2); }
+  .tile .sub { font-size:12px; color:var(--ink2); }
+  .tile .sub b { color:var(--ink); font-weight:600; }
+  .session { font-size:12.5px; color:var(--ink2); margin-top:10px; display:flex; gap:16px; flex-wrap:wrap; }
+  .session b { color:var(--ink); }
+  .answer { white-space:normal; }
+  .answer ul { margin:6px 0 6px 18px; padding:0; }
+  a.cite { font-size:11.5px; border:1px solid var(--border); border-radius:4px; padding:0 4px; text-decoration:none; color:var(--s1); background:var(--accent-wash); cursor:pointer; }
+  a.cite.graph { color:var(--s6); }
+  .warn { color:var(--ink); border-left:3px solid var(--warning); padding:2px 8px; margin:6px 0; font-size:12.5px; }
+  .err { color:var(--critical); border-left:3px solid var(--critical); padding:4px 8px; margin:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th { text-align:left; color:var(--ink2); font-weight:600; border-bottom:1px solid var(--base); padding:4px 6px; }
+  td { border-bottom:1px solid var(--grid); padding:4px 6px; vertical-align:top; }
+  td.num { font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; }
+  td code { font-size:11.5px; }
+  tr.hl td { background:var(--accent-wash); }
+  details.sec { border-top:1px solid var(--grid); padding:8px 0; } details.sec > summary { cursor:pointer; font-weight:600; }
+  .hyde { background:var(--accent-wash); border-radius:8px; padding:8px 10px; margin:6px 0; font-size:13px; }
+  .hyde .tag { font-size:11px; color:var(--ink2); text-transform:uppercase; letter-spacing:.04em; }
+  /* stage latency bars */
+  .bars { display:grid; grid-template-columns:150px 1fr; gap:6px 10px; align-items:center; font-size:12.5px; }
+  .bars .name { color:var(--ink2); text-align:right; }
+  .bars .track { display:flex; align-items:center; gap:8px; }
+  .bars .bar { height:14px; min-width:2px; background:var(--s1); border-radius:0 4px 4px 0; }
+  .bars .val { font-variant-numeric:tabular-nums; }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--ink2); margin:4px 0; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:middle; }
+  svg text { fill:var(--ink); font:11px system-ui,sans-serif; }
+  svg .edge { stroke:var(--base); stroke-width:1; fill:none; } svg .edge.tx { stroke:var(--ink2); }
+  svg circle { stroke:var(--surface); stroke-width:2; }
+  #tip { position:fixed; pointer-events:none; background:var(--ink); color:var(--surface); font-size:12px; padding:5px 8px; border-radius:6px; display:none; z-index:20; max-width:320px; }
+  .cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px; } @media (max-width:1200px){ .cmp{grid-template-columns:1fr;} }
+  .cmp > div { border:1px solid var(--border); border-radius:8px; padding:10px; }
+  .hist { list-style:none; margin:0; padding:0; } .hist li { padding:5px 4px; border-top:1px solid var(--grid); cursor:pointer; display:flex; gap:10px; }
+  .hist li:hover { background:var(--accent-wash); } .hist .q { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .muted { color:var(--ink2); } .hide { display:none; }
+  img.asset { max-width:100%; border:1px solid var(--border); border-radius:6px; margin-top:6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FinCrime HyDE RAG</h1>
+  <span id="indexPill" class="pill">index: …</span>
+  <span id="llmPill" class="pill">llm: …</span>
+  <span class="spacer"></span>
+  <button id="themeBtn" title="Cycle theme: auto / light / dark">Theme: auto</button>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <div class="card">
+      <h2>Hyperparameters</h2>
+      <div class="controls" style="margin:0 0 8px">
+        <select id="preset" aria-label="Preset"></select>
+        <button id="resetBtn">Reset to defaults</button>
+      </div>
+      <div id="stale"></div>
+      <div id="groups"></div>
+      <div class="controls"><button id="ingestBtn">Re-ingest with these ingest settings</button><span id="ingestMsg" class="muted"></span></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card">
+      <h2>Ask</h2>
+      <textarea id="question" rows="2" placeholder="Ask an AML / KYC / sanctions investigation question…"></textarea>
+      <div class="chips" id="examples"></div>
+      <details class="sec" style="border:0;padding:0"><summary class="muted">Reference answer (optional - enables the word-error-rate KPI)</summary>
+        <textarea id="reference" rows="2" placeholder="Paste the expected answer; WER = (substitutions + deletions + insertions) / reference words"></textarea></details>
+      <div class="controls">
+        <button class="primary" id="runBtn">Run</button>
+        <button id="cmpBtn" title="Run the same question with HyDE on and off and compare">Compare HyDE on / off</button>
+        <label><input type="checkbox" id="images" checked> include images</label>
+        <span id="runMsg" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="card" id="kpiCard">
+      <h2>KPIs <span class="muted" id="kpiFor" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+      <div class="kpis" id="kpis"><div class="muted">Run a query to see latency, throughput, token and word-error-rate KPIs.</div></div>
+      <div class="session" id="session"></div>
+      <details class="sec"><summary>Ingestion KPIs</summary><div id="ingestKpis" class="kpis" style="margin-top:8px"></div></details>
+    </div>
+
+    <div id="result"></div>
+
+    <div class="card"><h2>History (this page)</h2><ul class="hist" id="history"><li class="muted">No runs yet</li></ul></div>
+  </main>
+</div>
+<div id="tip"></div>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtMs = ms => ms == null ? "—" : ms >= 1000 ? (ms/1000).toFixed(2) + " s" : Math.round(ms) + " ms";
+const fmtN = (n, d = 0) => n == null ? "—" : Number(n).toLocaleString(undefined, {maximumFractionDigits: d});
+const EXAMPLES = [
+  "Which accounts layered funds through Cyprus shell companies linked to case FC-1042?",
+  "How do criminals hide illicit money by passing it through several companies in low-tax countries?",
+  "When must a suspicious activity report be filed after detection?",
+  "How do mule networks collect funds from many small accounts?",
+  "Which chart shows the sudden spike in outgoing wires for ACC-10417?",
+];
+const state = { schema: null, defaults: {}, params: {}, live: null, history: [], last: null };
+
+async function api(path, opts) {
+  const r = await fetch(path, opts && {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(opts)});
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail || body));
+  return body;
+}
+
+/* ------------------------------------------------------------------ theme */
+const themes = ["auto", "light", "dark"]; let themeIdx = 0;
+$("#themeBtn").onclick = () => {
+  themeIdx = (themeIdx + 1) % 3; const t = themes[themeIdx];
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t;
+  $("#themeBtn").textContent = "Theme: " + t;
+};
+
+/* --------------------------------------------------------- hyperparameters */
+function renderParams() {
+  const box = $("#groups"); box.innerHTML = "";
+  for (const g of state.schema.groups) {
+    const d = document.createElement("details"); d.className = "group"; d.open = !["4 · Multi-modal embedding", "3 · Sub-word tokenization", "1 · Data ingestion"].includes(g);
+    d.innerHTML = `<summary>${esc(g)}</summary>`;
+    for (const p of state.schema.params.filter(p => p.group === g)) d.appendChild(paramRow(p));
+    box.appendChild(d);
+  }
+  refreshStale();
+}
+function paramRow(p) {
+  const el = document.createElement("div"); el.className = "param"; el.dataset.name = p.name;
+  const scope = p.scope === "ingest" ? `<span class="badge ingest" title="Baked into the index - click Re-ingest to apply">re-ingest</span>` : `<span class="badge">instant</span>`;
+  let ctl = "";
+  const v = state.params[p.name];
+  if (p.readonly) ctl = `<span class="muted">${esc(v)}</span>`;
+  else if (p.kind === "bool") ctl = `<input type="checkbox" ${v ? "checked" : ""} aria-label="${esc(p.name)}">`;
+  else if (p.kind === "choice") ctl = `<select aria-label="${esc(p.name)}">${p.choices.map(c => `<option ${c === v ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>`;
+  else ctl = `<input type="number" min="${p.min}" max="${p.max}" step="${p.step}" value="${v}" aria-label="${esc(p.name)}">`;
+  el.innerHTML = `<div class="row"><span class="mod" title="Changed from default">●</span><label>${esc(p.name)}</label>${scope}${ctl}</div>` +
+    ((p.kind === "int" || p.kind === "float") && !p.readonly ? `<input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${v}" aria-label="${esc(p.name)} slider">` : "") +
+    `<div class="help">${esc(p.help)}${p.min != null ? ` <span class="muted">[${p.min}–${p.max}, default ${esc(p.default)}]</span>` : ""}</div>`;
+  const set = val => { state.params[p.name] = val; markMod(el, p); refreshStale(); };
+  const num = $("input[type=number]", el), rng = $("input[type=range]", el);
+  if (num) { num.oninput = () => { if (num.value !== "") { set(p.kind === "int" ? parseInt(num.value) : parseFloat(num.value)); if (rng) rng.value = num.value; } };
+            if (rng) rng.oninput = () => { num.value = rng.value; set(p.kind === "int" ? parseInt(rng.value) : parseFloat(rng.value)); }; }
+  const cb = $("input[type=checkbox]", el); if (cb) cb.onchange = () => set(cb.checked);
+  const sel = $("select", el); if (sel) sel.onchange = () => set(sel.value);
+  markMod(el, p); return el;
+}
+function markMod(el, p) { $(".mod", el).classList.toggle("on", state.params[p.name] !== state.defaults[p.name]); }
+const changed = scope => state.schema.params.filter(p => (!scope || p.scope === scope) && !p.readonly && state.params[p.name] !== state.defaults[p.name]);
+function overrides(scope) { return Object.fromEntries(state.schema.params.filter(p => p.scope === scope && !p.readonly && state.params[p.name] !== state.defaults[p.name]).map(p => [p.name, state.params[p.name]])); }
+function refreshStale() {
+  const live = state.live && state.live.ingest_params; const el = $("#stale");
+  if (!live) { el.innerHTML = `<div class="banner">No index built yet. Click “Re-ingest” to build it.</div>`; return; }
+  const diff = state.schema.params.filter(p => p.scope === "ingest" && !p.readonly && live[p.name] !== state.params[p.name]);
+  el.innerHTML = diff.length ? `<div class="banner"><b>${diff.length} ingest setting${diff.length > 1 ? "s differ" : " differs"} from the live index</b> (${diff.map(p => esc(p.name)).join(", ")}). Re-ingest to apply.</div>` : "";
+}
+function applyPreset(name) {
+  state.params = {...state.defaults, ...(state.schema.presets[name] || {})};
+  // ingest-scope values stay aligned with whatever the live index was built with
+  if (state.live && state.live.ingest_params) for (const p of state.schema.params) if (p.scope === "ingest") state.params[p.name] = state.params[p.name] === state.defaults[p.name] ? state.live.ingest_params[p.name] ?? state.defaults[p.name] : state.params[p.name];
+  renderParams();
+}
+$("#resetBtn").onclick = () => { state.params = {...state.defaults}; $("#preset").value = "Default"; renderParams(); };
+$("#preset").onchange = e => applyPreset(e.target.value);
+
+$("#ingestBtn").onclick = async () => {
+  const btn = $("#ingestBtn"); btn.disabled = true; $("#ingestMsg").textContent = "Ingesting… (chunking, embedding, indexing, graph)";
+  try {
+    const m = await api("/ingest", {params: overrides("ingest")});
+    state.live = {index_built: true, built_at: m.built_at, ingest_params: m.ingest_params};
+    $("#ingestMsg").textContent = `Done: ${m.counts.chunks} chunks in ${fmtMs(m.total_ms)}` + (m.warnings && m.warnings.length ? ` · ${m.warnings.length} warning(s): ${m.warnings[0]}` : "");
+    await loadStatus(); refreshStale(); loadMetrics();
+  } catch (e) { $("#ingestMsg").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  btn.disabled = false;
+};
+
+/* ------------------------------------------------------------------- KPIs */
+function tile(label, value, sub) { return `<div class="tile"><div class="label">${esc(label)}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`; }
+function renderKpis(r) {
+  const k = r.kpis, t = k.tokens, th = k.throughput, w = k.wer;
+  const sess = state.sessionSummary || {};
+  let werVal = `<span class="muted">—</span>`, werSub = `Add a reference answer to compute WER`;
+  if (w && w.wer != null) {
+    werVal = `${(w.wer * 100).toFixed(w.wer >= 1 ? 0 : 1)}<small>%</small>`;
+    werSub = `S <b>${w.substitutions}</b> · D <b>${w.deletions}</b> · I <b>${w.insertions}</b> vs <b>${w.reference_words}</b> ref words` +
+      (w.insertions > w.reference_words ? `<br>Answer is far longer than the reference, so insertions dominate` : "");
+  }
+  $("#kpis").innerHTML =
+    tile("Latency (end to end)", `${fmtMs(k.latency.total_ms)}`, `LLM <b>${fmtMs(k.latency.llm_ms)}</b> · retrieval <b>${fmtMs(Object.entries(k.latency.stages_ms).filter(([n]) => n.startsWith("retrieval:")).reduce((a, [, v]) => a + v, 0))}</b>` +
+      (sess.latency_ms ? `<br>session p50 <b>${fmtMs(sess.latency_ms.p50)}</b> · p95 <b>${fmtMs(sess.latency_ms.p95)}</b>` : "")) +
+    tile("Throughput", `${fmtN(th.tokens_per_sec, 0)}<small> tok/s</small>`, `<b>${th.queries_per_sec}</b> queries/s · answer <b>${fmtN(th.answer_output_tokens_per_sec, 0)}</b> tok/s` +
+      (sess.throughput && sess.throughput.sustained_qps ? `<br>session sustained <b>${sess.throughput.sustained_qps}</b> q/s` : "")) +
+    tile("Tokens", `${fmtN(t.total)}`, `in <b>${fmtN(t.input_total)}</b> · out <b>${fmtN(t.output_total)}</b><br>HyDE ${fmtN(t.hyde_input)}/${fmtN(t.hyde_output)} · answer ${fmtN(t.answer_input)}/${fmtN(t.answer_output)}` +
+      (t.cost_usd != null ? `<br>cost <b>$${t.cost_usd.toFixed(4)}</b>` : "")) +
+    tile("Word error rate", werVal, werSub);
+  $("#kpiFor").textContent = "— last run";
+}
+async function loadMetrics() {
+  try {
+    const m = await api("/metrics"); const s = m.session; state.sessionSummary = s;
+    $("#session").innerHTML = s.queries ? `<span>Session: <b>${s.queries}</b> queries${s.errors ? `, <b>${s.errors}</b> errors` : ""}</span><span>latency mean <b>${fmtMs(s.latency_ms.mean)}</b> · p50 <b>${fmtMs(s.latency_ms.p50)}</b> · p95 <b>${fmtMs(s.latency_ms.p95)}</b></span>` +
+      `<span>tokens <b>${fmtN(s.tokens.total)}</b> (${fmtN(s.tokens.mean_per_query)}/query)${s.tokens.cost_usd != null ? ` · $${s.tokens.cost_usd.toFixed(4)}` : ""}</span><span>mean WER <b>${s.wer.mean == null ? "—" : (s.wer.mean * 100).toFixed(1) + "%"}</b> (n=${s.wer.n})</span>` : `<span>No queries yet this session</span>`;
+    const i = m.ingest;
+    $("#ingestKpis").innerHTML = i ? tile("Docs / s", fmtN(i.docs_per_sec, 1), "ingestion + chunking + indexing, end to end") + tile("Chunks / s", fmtN(i.chunks_per_sec, 1), `embedding alone <b>${fmtN(i.embed_chunks_per_sec, 1)}</b> chunks/s`) +
+      tile("Tokens / s", fmtN(i.tokens_per_sec), "WordPiece tokens processed") + tile("Ingest time", fmtMs(i.total_ms), Object.entries(i.stages_ms).map(([k, v]) => `${esc(k.slice(2))} <b>${fmtMs(v)}</b>`).join(" · ")) : `<div class="muted">No index built yet</div>`;
+  } catch (e) { /* metrics are best-effort */ }
+}
+
+/* ------------------------------------------------------------------ query */
+function renderAnswer(text, cites) {
+  const known = new Map(cites.map(c => [c.id, c.kind]));
+  let html = esc(text).replace(/\[([^\[\]]+)\]/g, (m, inner) => {
+    const ids = inner.split(/[;,]\s*/).map(s => s.trim());
+    return ids.every(i => known.has(i.replace(/&#39;/g, "'"))) ? ids.map(i => `<a class="cite ${known.get(i)}" data-id="${i}" title="${i}">${i.length > 26 ? i.slice(0, 24) + "…" : i}</a>`).join(" ") : m;
+  }).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  const out = []; let inList = false;
+  for (const line of html.split("\n")) {
+    if (/^\s*[-*]\s+/.test(line)) { if (!inList) { out.push("<ul>"); inList = true; } out.push("<li>" + line.replace(/^\s*[-*]\s+/, "") + "</li>"); }
+    else { if (inList) { out.push("</ul>"); inList = false; } out.push(line.trim() ? `<p style="margin:6px 0">${line}</p>` : ""); }
+  }
+  if (inList) out.push("</ul>"); return out.join("");
+}
+const STAGE_NAMES = {"hyde": "HyDE (LLM)", "retrieval:entities": "Entity extraction", "retrieval:embed": "Embedding", "retrieval:dense": "Dense search", "retrieval:sparse": "Sparse (BM25)", "retrieval:fusion": "RRF fusion", "retrieval:graph": "Graph expansion", "retrieval:rerank": "Rerank", "generate": "Answer (LLM)"};
+function stageChart(stages) {
+  const order = Object.keys(STAGE_NAMES).filter(k => k in stages); const max = Math.max(...order.map(k => stages[k]), 1);
+  return `<div class="bars" role="img" aria-label="Latency by pipeline stage">` + order.map(k =>
+    `<div class="name">${STAGE_NAMES[k]}</div><div class="track"><div class="bar" data-tip="${STAGE_NAMES[k]}: ${stages[k].toFixed(1)} ms (${(100 * stages[k] / Object.values(stages).reduce((a, b) => a + b, 0)).toFixed(1)}% of total)" style="width:${Math.max(2, 100 * stages[k] / max * 0.7)}%"></div><span class="val">${fmtMs(stages[k])}</span></div>`).join("") + `</div>`;
+}
+function hitsTable(hits, extra) {
+  if (!hits || !hits.length) return `<div class="muted">No hits</div>`;
+  return `<table><tr><th>#</th><th>chunk</th><th>type</th><th class="num">score</th>${extra ? `<th>${extra}</th>` : ""}</tr>` + hits.map(h =>
+    `<tr data-id="${esc(h.chunk_id)}"><td>${h.rank}</td><td><code>${esc(h.chunk_id)}</code><div class="muted">${esc(h.snippet)}</div></td><td>${esc(h.doc_type || h.modality)}</td><td class="num">${h.score}</td>` +
+    (extra ? `<td>${esc(h.via ? h.via.join(", ") : h.ranks ? Object.entries(h.ranks).map(([k, v]) => k + "#" + v).join(" ") : "")}</td>` : "") + `</tr>`).join("") + `</table>`;
+}
+const TYPE_COLOR = {ACCOUNT: "--s1", ORG: "--s2", PERSON: "--s3", CASE: "--s4", COUNTRY: "--s5", TYPOLOGY: "--s6"};
+function graphSvg(g) {
+  if (!g || !g.nodes || !g.nodes.length) return `<div class="muted">Graph expansion is off (graph_hops = 0) or found nothing.</div>`;
+  const W = 640, H = 420, cx = W / 2, cy = H / 2, rings = {};
+  g.nodes.forEach(n => (rings[n.hop] = rings[n.hop] || []).push(n));
+  const pos = {};
+  Object.entries(rings).forEach(([hop, ns]) => ns.forEach((n, i) => {
+    const r = hop == 0 && ns.length === 1 ? 0 : 60 + hop * 85 - (hop == 0 ? 25 : 0), a = (2 * Math.PI * i) / ns.length + hop * 0.5;
+    pos[n.id] = [cx + r * Math.cos(a) * 1.35, cy + r * Math.sin(a)];
+  }));
+  const edges = g.edges.filter(e => pos[e.source] && pos[e.target] && e.type !== "CO_MENTIONED").map(e => {
+    const [x1, y1] = pos[e.source], [x2, y2] = pos[e.target], tx = e.type === "TRANSFERRED_TO";
+    return `<line class="edge ${tx ? "tx" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${tx ? 'marker-end="url(#arrow)"' : ""} data-tip="${esc(e.type)}${e.count > 1 ? " ×" + e.count : ""}${e.amount ? " · $" + fmtN(e.amount) : ""}"/>`;
+  }).join("");
+  const nodes = g.nodes.map(n => { const [x, y] = pos[n.id]; return `<g data-tip="${esc(n.type)} · ${esc(n.label)} · hop ${n.hop}"><circle cx="${x}" cy="${y}" r="${n.hop === 0 ? 9 : 7}" fill="var(${TYPE_COLOR[n.type] || "--ink2"})"/><text x="${x}" y="${y - 12}" text-anchor="middle">${esc(n.label.length > 22 ? n.label.slice(0, 21) + "…" : n.label)}</text></g>`; }).join("");
+  const types = [...new Set(g.nodes.map(n => n.type))];
+  return `<div class="legend">${types.map(t => `<span><i style="background:var(${TYPE_COLOR[t] || "--ink2"})"></i>${esc(t.toLowerCase())}</span>`).join("")}<span>arrows = transfers · centre = seeds (hop 0)</span></div>` +
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Entity graph expansion"><defs><marker id="arrow" viewBox="0 0 8 8" refX="14" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--ink2)"/></marker></defs>${edges}${nodes}</svg>`;
+}
+function renderResult(r, container, opts = {}) {
+  const tr = r.trace, g = tr.graph_expansion, h = r.hyde;
+  const hydeHtml = h.used ? h.docs.map(d => `<div class="hyde"><div class="tag">${esc(d.style)} · hypothetical, <b>not evidence</b> · ${esc(h.provider)}/${esc(h.model)}</div>${esc(d.text)}</div>`).join("") +
+      `<div class="muted">Query vector: ${esc(tr.effective_query_vector)}</div>` : `<div class="muted">HyDE not used${h.reason ? ": " + esc(h.reason) : h.requested ? "" : " (use_hyde = false)"}.</div>`;
+  const imgs = tr.final_context.filter(c => c.modality === "image").map(c => `<img class="asset" alt="${esc(c.snippet)}" src="/asset/${c.source.split("/").map(encodeURIComponent).join("/")}">`).join("");
+  container.innerHTML = `
+    <div class="card"><h2>Answer ${opts.label ? "· " + esc(opts.label) : ""}</h2>
+      ${r.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join("")}
+      <div class="answer">${renderAnswer(r.answer, r.citations)}</div>${imgs}
+      <div class="muted" style="margin-top:8px">via ${esc(tr.llm.provider || "no LLM")} · ${r.citations.length} cited</div></div>
+    <div class="card"><h2>Trace</h2>
+      <details class="sec" open><summary>Latency by stage</summary>${stageChart(r.kpis.latency.stages_ms)}</details>
+      <details class="sec" open><summary>HyDE hypothetical document</summary>${hydeHtml}</details>
+      <details class="sec" id="ctxSec"><summary>Final context sent to the answer model (${tr.final_context.length})</summary>${hitsTable(tr.final_context, "found via")}</details>
+      <details class="sec"><summary>Graph expansion (${g.expanded_entities ?? 0} entities, ${g.facts ? g.facts.length : 0} facts)</summary>
+        ${(g.facts || []).map(f => `<div class="warn" data-id="${esc(f.id)}"><code>${esc(f.id)}</code> ${esc(f.text)}</div>`).join("")}${graphSvg(g)}</details>
+      <details class="sec"><summary>Dense hits (${tr.dense_hits.length}) · image hits (${tr.image_hits.length})</summary>${hitsTable(tr.dense_hits)}${tr.image_hits.length ? "<h4>Images</h4>" + hitsTable(tr.image_hits) : ""}</details>
+      <details class="sec"><summary>Sparse BM25 hits (${tr.sparse_hits.length})</summary>${hitsTable(tr.sparse_hits)}</details>
+      <details class="sec"><summary>RRF fused (top ${tr.fused.length})</summary>${hitsTable(tr.fused, "ranks")}</details>
+      <details class="sec"><summary>LLM calls</summary><table><tr><th>role</th><th class="num">in</th><th class="num">out</th><th class="num">latency</th><th class="num">cost</th></tr>${tr.llm.calls.map(c => `<tr><td>${esc(c.role)}</td><td class="num">${c.input_tokens}</td><td class="num">${c.output_tokens}</td><td class="num">${fmtMs(c.latency_ms)}</td><td class="num">${c.cost_usd != null ? "$" + c.cost_usd.toFixed(5) : "—"}</td></tr>`).join("") || `<tr><td colspan=5 class="muted">none</td></tr>`}</table></details>
+      <details class="sec"><summary>Exact parameters used (reproducible)</summary><pre style="overflow:auto;font-size:12px">${esc(JSON.stringify(r.params_used, null, 1))}</pre></details>
+    </div>`;
+  container.querySelectorAll("a.cite").forEach(a => a.onclick = () => {
+    const d = $("#ctxSec", container); if (d) d.open = true;
+    const row = container.querySelector(`[data-id="${CSS.escape(a.dataset.id)}"]`);
+    if (row) { row.scrollIntoView({block: "center", behavior: "smooth"}); row.classList.add("hl"); setTimeout(() => row.classList.remove("hl"), 1800); }
+  });
+}
+async function runQuery(extra = {}) {
+  const question = $("#question").value.trim();
+  if (question.length < 3) throw new Error("Enter a question first");
+  const body = {question, params: {...overrides("query"), ...extra}, include_images: $("#images").checked};
+  const ref = $("#reference").value.trim(); if (ref) body.reference_answer = ref;
+  return api("/query", body);
+}
+function setBusy(b, msg) { ["runBtn", "cmpBtn", "ingestBtn"].forEach(id => $("#" + id).disabled = b); $("#runMsg").textContent = msg || ""; }
+$("#runBtn").onclick = async () => {
+  setBusy(true, "Running…");
+  try {
+    const r = await runQuery(); state.last = r; await loadMetrics(); renderKpis(r);
+    const box = $("#result"); box.innerHTML = ""; renderResult(r, box);
+    addHistory(r);
+  } catch (e) { $("#result").innerHTML = `<div class="card"><div class="err">${esc(e.message)}</div></div>`; await loadMetrics(); }
+  setBusy(false, "");
+};
+$("#cmpBtn").onclick = async () => {
+  setBusy(true, "Running with HyDE on, then off…");
+  try {
+    const on = await runQuery({use_hyde: true}); const off = await runQuery({use_hyde: false}); await loadMetrics();
+    renderKpis(on); state.last = on; addHistory(on); addHistory(off);
+    const a = new Set(on.trace.final_context.map(c => c.chunk_id)), b = new Set(off.trace.final_context.map(c => c.chunk_id));
+    const shared = [...a].filter(x => b.has(x)).length;
+    const box = $("#result");
+    box.innerHTML = `<div class="card"><h2>HyDE on vs off</h2><div class="muted">Context overlap: <b>${shared}</b> of ${a.size} / ${b.size} chunks shared. Chunks only in the HyDE run: ${[...a].filter(x => !b.has(x)).map(x => `<code>${esc(x)}</code>`).join(", ") || "none"}.</div>
+      <div class="cmp">${[["HyDE on", on], ["HyDE off", off]].map(([l, r]) => `<div><b>${l}</b><div class="muted">${fmtMs(r.kpis.latency.total_ms)} · ${fmtN(r.kpis.tokens.total)} tokens · ${r.kpis.wer && r.kpis.wer.wer != null ? "WER " + (r.kpis.wer.wer * 100).toFixed(1) + "%" : "no WER"}</div>
+        <ol>${r.trace.final_context.map(c => `<li${(l === "HyDE on" ? !b.has(c.chunk_id) : !a.has(c.chunk_id)) ? ' style="font-weight:600"' : ""}><code>${esc(c.chunk_id)}</code></li>`).join("")}</ol></div>`).join("")}</div></div><div id="cmpA"></div>`;
+    renderResult(on, $("#cmpA"), {label: "HyDE on"});
+  } catch (e) { $("#result").innerHTML = `<div class="card"><div class="err">${esc(e.message)}</div></div>`; await loadMetrics(); }
+  setBusy(false, "");
+};
+function addHistory(r) {
+  state.history.unshift(r); state.history = state.history.slice(0, 10);
+  $("#history").innerHTML = state.history.map((h, i) => `<li data-i="${i}"><span class="q">${esc(h.question)}</span><span class="muted">${h.hyde.used ? "HyDE" : "no HyDE"} · ${fmtMs(h.kpis.latency.total_ms)} · ${fmtN(h.kpis.tokens.total)} tok</span></li>`).join("");
+  $("#history").querySelectorAll("li").forEach(li => li.onclick = () => { const r = state.history[li.dataset.i]; renderKpis(r); const box = $("#result"); box.innerHTML = ""; renderResult(r, box); });
+}
+
+/* ---------------------------------------------------------------- tooltip */
+const tip = $("#tip");
+document.addEventListener("mousemove", e => {
+  const t = e.target.closest && e.target.closest("[data-tip]");
+  if (!t) { tip.style.display = "none"; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = "block"; tip.style.left = Math.min(e.clientX + 12, innerWidth - 330) + "px"; tip.style.top = e.clientY + 14 + "px";
+});
+
+/* ------------------------------------------------------------------- init */
+async function loadStatus() {
+  const cfg = await api("/config"); state.live = cfg.live;
+  const llm = cfg.llm_backends;
+  $("#indexPill").textContent = cfg.live.index_built ? `index built ${cfg.live.built_at.replace("T", " ").replace("+00:00", " UTC")}` : "index: not built";
+  $("#indexPill").className = "pill " + (cfg.live.index_built ? "ok" : "bad");
+  $("#llmPill").textContent = "llm: " + (Object.entries(llm).filter(([, v]) => v).map(([k]) => k).join(" + ") || "none (extractive answers)");
+  $("#llmPill").className = "pill " + (Object.values(llm).some(Boolean) ? "ok" : "bad");
+  return cfg;
+}
+(async function init() {
+  const cfg = await loadStatus();
+  state.schema = cfg; state.defaults = cfg.defaults; state.params = {...cfg.defaults};
+  if (cfg.live.ingest_params) Object.assign(state.params, cfg.live.ingest_params);
+  $("#preset").innerHTML = Object.keys(cfg.presets).map(p => `<option>${esc(p)}</option>`).join("");
+  $("#examples").innerHTML = EXAMPLES.map(q => `<button class="chip">${esc(q)}</button>`).join("");
+  $("#examples").querySelectorAll("button").forEach(b => b.onclick = () => { $("#question").value = b.textContent; });
+  $("#question").value = EXAMPLES[0];
+  renderParams(); loadMetrics();
+  const refm = location.hash.match(/ref=([^&]*)/); if (refm) $("#reference").value = decodeURIComponent(refm[1]);
+  if (location.hash.startsWith("#run")) setTimeout(() => $("#runBtn").click(), 300);  // handy for screenshots / smoke tests
+})().catch(e => { document.body.insertAdjacentHTML("afterbegin", `<div class="err" style="margin:12px">${esc(e.message)}</div>`); });
+</script>
+</body>
+</html>

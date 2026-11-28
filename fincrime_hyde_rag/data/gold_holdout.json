@@ -1,0 +1,361 @@
+[
+ {
+  "id": "h01",
+  "question": "Which red flags suggest a shell company is being used to bury where the money came from?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_layering_shell_companies.md"
+    ],
+    "phrases": [
+     "no staff",
+     "nominee directors"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_layering_shell_companies.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h02",
+  "question": "What do investigators look for when many small payments land in one fresh account and leave quickly?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_mule_accounts.md"
+    ],
+    "phrases": [
+     "newly opened account"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_mule_accounts.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h03",
+  "question": "How can you tell a customer is adjusting transaction sizes after being told about the reporting rules?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_structuring.md"
+    ],
+    "phrases": [
+     "change the amount"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_structuring.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h04",
+  "question": "How often must continuing suspicious activity be reviewed again?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "policy_aml_program.md"
+    ],
+    "phrases": [
+     "every 90 days"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "policy_aml_program.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h05",
+  "question": "Who has to approve taking on a high-risk customer such as a politically exposed person?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_kyc_edd.md"
+    ],
+    "phrases": [
+     "senior management approval"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "procedure_kyc_edd.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h06",
+  "question": "How quickly must a sanctions alert be dispositioned?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_sanctions_screening.md"
+    ],
+    "phrases": [
+     "same business day"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "procedure_sanctions_screening.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h07",
+  "question": "What must line up before a sanctions hit counts as a true match?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_sanctions_screening.md"
+    ],
+    "phrases": [
+     "two independent identifiers"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "procedure_sanctions_screening.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h08",
+  "question": "Which company did Marek Lindqvist direct?",
+  "category": "entity",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "cases.json",
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "director of Meridian Holdings",
+     "The director is Marek Lindqvist"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h09",
+  "question": "Where is Northgate Consulting Ltd registered?",
+  "category": "entity",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "cases.json",
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "British Virgin Islands"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h10",
+  "question": "How large was the payment from Northgate to Aurora Trading?",
+  "category": "numeric",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md",
+     "transactions.csv"
+    ],
+    "phrases": [
+     "52,300"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1042.md",
+   "transactions.csv"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h11",
+  "question": "How many days did the loop take to close in the Cyprus case?",
+  "category": "numeric",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "seventeen days"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h12",
+  "question": "ACC-40722",
+  "category": "identifier",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md",
+     "cases.json",
+     "transactions.csv"
+    ],
+    "phrases": [
+     "ACC-40722"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1042.md",
+   "transactions.csv"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h13",
+  "question": "Which director sits behind the company that received the structured wires in the Cyprus case?",
+  "category": "multihop",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "Kestrel Imports Ltd"
+    ]
+   },
+   {
+    "sources": [
+     "case_notes_FC-1042.md",
+     "cases.json"
+    ],
+    "phrases": [
+     "Nadia Okafor"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1042.md",
+   "cases.json",
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h14",
+  "question": "Which company paid the money back to the original sender, and how was the payment described?",
+  "category": "multihop",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "Aurora Trading LLC returned"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h15",
+  "question": "Why was the sanctions alert on Silverline closed?",
+  "category": "fact",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "case_notes_FC-1099.md"
+    ],
+    "phrases": [
+     "Only the name is similar"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1099.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h16",
+  "question": "Is there a visual of the transfers between the shell companies?",
+  "category": "image",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "images/ownership_FC-1042.png"
+    ],
+    "phrases": []
+   }
+  ],
+  "relevant_sources": [
+   "images/ownership_FC-1042.png"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "h17",
+  "question": "Show me a chart of daily wire volumes",
+  "category": "image",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "images/txn_volume_ACC-10417.png"
+    ],
+    "phrases": []
+   }
+  ],
+  "relevant_sources": [
+   "images/txn_volume_ACC-10417.png"
+  ],
+  "reference_answer": null
+ }
+]

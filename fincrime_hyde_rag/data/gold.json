@@ -1,0 +1,781 @@
+[
+ {
+  "id": "q01",
+  "question": "How do criminals hide illicit money by passing it through several companies in low-tax countries?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_layering_shell_companies.md"
+    ],
+    "phrases": [
+     "shell companies",
+     "secrecy jurisdictions"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_layering_shell_companies.md"
+  ],
+  "reference_answer": "Layering moves funds through a chain of shell companies in secrecy jurisdictions such as Cyprus or the British Virgin Islands to obscure their origin, using vague invoices and nominee directors."
+ },
+ {
+  "id": "q02",
+  "question": "What are the warning signs of breaking up cash into small amounts to avoid reporting?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_structuring.md"
+    ],
+    "phrases": [
+     "just under",
+     "multiple branches"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_structuring.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q03",
+  "question": "How can inflated invoices be used to move value across borders?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_trade_based_ml.md"
+    ],
+    "phrases": [
+     "over-invoicing"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_trade_based_ml.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q04",
+  "question": "What happens when money leaves an account almost immediately after it arrives?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_mule_accounts.md"
+    ],
+    "phrases": [
+     "Rapid movement of funds"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_mule_accounts.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q05",
+  "question": "Why would funds come back to where they started after passing through a series of intermediaries?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_round_tripping.md"
+    ],
+    "phrases": [
+     "returns funds to their origin"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_round_tripping.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q06",
+  "question": "How do fraudsters recruit ordinary people to move money for them?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "typology_mule_accounts.md"
+    ],
+    "phrases": [
+     "fake job adverts"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "typology_mule_accounts.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q07",
+  "question": "What makes a company look suspicious when nobody seems to actually run it?",
+  "category": "concept",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_kyc_edd.md",
+     "typology_layering_shell_companies.md"
+    ],
+    "phrases": [
+     "nominee directors"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "procedure_kyc_edd.md",
+   "typology_layering_shell_companies.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q08",
+  "question": "When must a suspicious activity report be filed after detection?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "policy_aml_program.md"
+    ],
+    "phrases": [
+     "30 calendar days"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "policy_aml_program.md"
+  ],
+  "reference_answer": "A SAR must be filed with FinCEN within 30 calendar days of initial detection, or 60 days if no suspect can be identified."
+ },
+ {
+  "id": "q09",
+  "question": "How should an analyst handle a possible sanctions name match that turns out to be a different person?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_sanctions_screening.md"
+    ],
+    "phrases": [
+     "false positive"
+    ]
+   },
+   {
+    "sources": [
+     "case_notes_FC-1099.md"
+    ],
+    "phrases": [
+     "false positive"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1099.md",
+   "procedure_sanctions_screening.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q10",
+  "question": "What enhanced checks apply to politically connected customers?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_kyc_edd.md"
+    ],
+    "phrases": [
+     "senior management approval",
+     "source of wealth"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "procedure_kyc_edd.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q11",
+  "question": "Who must review cases involving possible sanctions exposure or very large suspicious value?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "policy_aml_program.md"
+    ],
+    "phrases": [
+     "Head of Financial Crimes"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "policy_aml_program.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q12",
+  "question": "How long must we keep AML records?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "policy_aml_program.md"
+    ],
+    "phrases": [
+     "five years"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "policy_aml_program.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q13",
+  "question": "What are the steps when a payment really does match a sanctions list?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_sanctions_screening.md"
+    ],
+    "phrases": [
+     "blocked or rejected",
+     "Blocked property"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "procedure_sanctions_screening.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q14",
+  "question": "At what ownership percentage must beneficial owners be identified?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "procedure_kyc_edd.md"
+    ],
+    "phrases": [
+     "25 percent"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "procedure_kyc_edd.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q15",
+  "question": "Is it allowed to tell a customer that we filed a report on them?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "policy_aml_program.md"
+    ],
+    "phrases": [
+     "never tell a customer"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "policy_aml_program.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q16",
+  "question": "What is the deadline if no suspect can be identified?",
+  "category": "procedure",
+  "abstract": true,
+  "evidence": [
+   {
+    "sources": [
+     "policy_aml_program.md"
+    ],
+    "phrases": [
+     "60 days"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "policy_aml_program.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q17",
+  "question": "Why did the bank flag Meridian Holdings Ltd?",
+  "category": "fact",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "structuring",
+     "USD 10,000"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": "Meridian Holdings Ltd sent six wires just under USD 10,000 to Kestrel Imports Ltd, and funds then looped through Cyprus, BVI and UAE companies back to its account, indicating structuring, layering and round-tripping."
+ },
+ {
+  "id": "q18",
+  "question": "What did the analyst conclude about Silverline Textiles GmbH?",
+  "category": "fact",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "case_notes_FC-1099.md"
+    ],
+    "phrases": [
+     "false positive"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1099.md"
+  ],
+  "reference_answer": "The sanctions alert was a false positive because only the name was similar; it was closed after second-analyst review and no SAR is required."
+ },
+ {
+  "id": "q19",
+  "question": "Who is the nominee director of Kestrel Imports Ltd?",
+  "category": "entity",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "case_notes_FC-1042.md",
+     "cases.json"
+    ],
+    "phrases": [
+     "Nadia Okafor"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1042.md",
+   "cases.json"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q20",
+  "question": "Who holds account ACC-50101?",
+  "category": "entity",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "cases.json",
+     "sar_FC-1077.md"
+    ],
+    "phrases": [
+     "Elena Voss"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1077.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q21",
+  "question": "Which country is Aurora Trading LLC based in?",
+  "category": "entity",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "cases.json",
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "United Arab Emirates",
+     "UAE"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q22",
+  "question": "Who directs Meridian Holdings Ltd?",
+  "category": "entity",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "cases.json",
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "Marek Lindqvist"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q23",
+  "question": "What typologies were identified for case FC-1077?",
+  "category": "entity",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "cases.json"
+    ],
+    "phrases": [
+     "money mule"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q24",
+  "question": "show me ACC-10417",
+  "category": "identifier",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md",
+     "transactions.csv"
+    ],
+    "phrases": [
+     "ACC-10417"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1042.md",
+   "transactions.csv"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q25",
+  "question": "what is acc-20533?",
+  "category": "identifier",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md",
+     "cases.json",
+     "transactions.csv"
+    ],
+    "phrases": [
+     "ACC-20533"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1042.md",
+   "transactions.csv"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q26",
+  "question": "FC-1077",
+  "category": "identifier",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1077.md",
+     "cases.json"
+    ],
+    "phrases": [
+     "FC-1077"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "cases.json",
+   "sar_FC-1077.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q27",
+  "question": "Show everything about case FC-1099",
+  "category": "identifier",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "case_notes_FC-1099.md"
+    ],
+    "phrases": [
+     "FC-1099"
+    ]
+   },
+   {
+    "sources": [
+     "cases.json"
+    ],
+    "phrases": [
+     "FC-1099"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1099.md",
+   "cases.json"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q28",
+  "question": "Which transfer sent USD 49,800 back to the origin account?",
+  "category": "numeric",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md",
+     "transactions.csv"
+    ],
+    "phrases": [
+     "49,800"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1042.md",
+   "transactions.csv"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q29",
+  "question": "How much did ACC-50101 forward to the crypto exchange?",
+  "category": "numeric",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1077.md"
+    ],
+    "phrases": [
+     "17,500"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1077.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q30",
+  "question": "How many accounts paid the collection account in the mule case?",
+  "category": "numeric",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1077.md"
+    ],
+    "phrases": [
+     "8 inbound transfers",
+     "eight unrelated"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1077.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q31",
+  "question": "Which accounts form the loop that returned money to Meridian Holdings?",
+  "category": "multihop",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "ACC-40722"
+    ]
+   },
+   {
+    "sources": [
+     "case_notes_FC-1042.md"
+    ],
+    "phrases": [
+     "ACC-40722"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1042.md",
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": "The loop runs from ACC-10417 to ACC-20533 to ACC-30611 to ACC-40722 and back to ACC-10417."
+ },
+ {
+  "id": "q32",
+  "question": "Who is linked to the company that received the six sub-threshold wires?",
+  "category": "multihop",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "six wire transfers"
+    ]
+   },
+   {
+    "sources": [
+     "case_notes_FC-1042.md",
+     "cases.json"
+    ],
+    "phrases": [
+     "Nadia Okafor"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "case_notes_FC-1042.md",
+   "cases.json",
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q33",
+  "question": "Which BVI company received money from the Cypriot importer, and what was it paid for?",
+  "category": "multihop",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "sar_FC-1042.md"
+    ],
+    "phrases": [
+     "Northgate Consulting Ltd"
+    ]
+   }
+  ],
+  "relevant_sources": [
+   "sar_FC-1042.md"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q34",
+  "question": "Which chart shows the sudden spike in outgoing wires for ACC-10417?",
+  "category": "image",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "images/txn_volume_ACC-10417.png"
+    ],
+    "phrases": []
+   }
+  ],
+  "relevant_sources": [
+   "images/txn_volume_ACC-10417.png"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q35",
+  "question": "Is there a diagram of who owns the accounts in the Cyprus case?",
+  "category": "image",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "images/ownership_FC-1042.png"
+    ],
+    "phrases": []
+   }
+  ],
+  "relevant_sources": [
+   "images/ownership_FC-1042.png"
+  ],
+  "reference_answer": null
+ },
+ {
+  "id": "q36",
+  "question": "Show the picture of accounts feeding the mule collection account",
+  "category": "image",
+  "abstract": false,
+  "evidence": [
+   {
+    "sources": [
+     "images/mule_fan_in_FC-1077.png"
+    ],
+    "phrases": []
+   }
+  ],
+  "relevant_sources": [
+   "images/mule_fan_in_FC-1077.png"
+  ],
+  "reference_answer": null
+ }
+]

@@ -1,0 +1,202 @@
+{
+ "cases": [
+  {
+   "case_id": "FC-1042",
+   "title": "Layering and structuring through Cyprus, BVI and UAE shell companies",
+   "status": "SAR recommended",
+   "opened": "2025-02-07",
+   "typologies": [
+    "structuring",
+    "layering",
+    "round-tripping",
+    "shell company"
+   ],
+   "accounts": [
+    "ACC-10417",
+    "ACC-20533",
+    "ACC-30611",
+    "ACC-40722"
+   ],
+   "subjects": [
+    {
+     "name": "Meridian Holdings Ltd",
+     "type": "ORG",
+     "country": "Cyprus",
+     "role": "primary subject"
+    },
+    {
+     "name": "Marek Lindqvist",
+     "type": "PERSON",
+     "country": "Latvia",
+     "role": "director"
+    }
+   ],
+   "summary": "Six sub-threshold wires from ACC-10417 followed by a loop of funds through three offshore companies returning to the origin account."
+  },
+  {
+   "case_id": "FC-1077",
+   "title": "Money mule network with fan-in and crypto exit",
+   "status": "SAR filed",
+   "opened": "2025-04-11",
+   "typologies": [
+    "money mule",
+    "fan-in",
+    "rapid movement of funds"
+   ],
+   "accounts": [
+    "ACC-50101",
+    "ACC-50900",
+    "ACC-51001",
+    "ACC-51002",
+    "ACC-51003",
+    "ACC-51004",
+    "ACC-51005",
+    "ACC-51006",
+    "ACC-51007",
+    "ACC-51008"
+   ],
+   "subjects": [
+    {
+     "name": "Elena Voss",
+     "type": "PERSON",
+     "country": "Germany",
+     "role": "collection account holder"
+    }
+   ],
+   "summary": "Eight accounts paid a newly opened account, which moved USD 17,500 to a crypto exchange within a day."
+  },
+  {
+   "case_id": "FC-1099",
+   "title": "Sanctions screening alert - false positive",
+   "status": "closed",
+   "opened": "2025-05-02",
+   "typologies": [
+    "false positive"
+   ],
+   "accounts": [
+    "ACC-60208"
+   ],
+   "subjects": [
+    {
+     "name": "Silverline Textiles GmbH",
+     "type": "ORG",
+     "country": "Germany",
+     "role": "customer"
+    },
+    {
+     "name": "Tomas Brandt",
+     "type": "PERSON",
+     "country": "Germany",
+     "role": "director"
+    }
+   ],
+   "summary": "Name similarity to an EU list entry; other identifiers differ; closed as false positive."
+  }
+ ],
+ "parties": [
+  {
+   "name": "Marek Lindqvist",
+   "type": "PERSON",
+   "country": "Latvia",
+   "director_of": [
+    "Meridian Holdings Ltd"
+   ],
+   "owns_accounts": [],
+   "subject_of": [
+    "FC-1042"
+   ]
+  },
+  {
+   "name": "Meridian Holdings Ltd",
+   "type": "ORG",
+   "country": "Cyprus",
+   "owns_accounts": [
+    "ACC-10417"
+   ],
+   "subject_of": [
+    "FC-1042"
+   ],
+   "notes": "Consulting company; stated monthly volume under USD 15,000."
+  },
+  {
+   "name": "Kestrel Imports Ltd",
+   "type": "ORG",
+   "country": "Cyprus",
+   "owns_accounts": [
+    "ACC-20533"
+   ],
+   "subject_of": [
+    "FC-1042"
+   ],
+   "notes": "Shared registered address with several other Cypriot companies."
+  },
+  {
+   "name": "Nadia Okafor",
+   "type": "PERSON",
+   "country": "Cyprus",
+   "director_of": [
+    "Kestrel Imports Ltd"
+   ],
+   "subject_of": [
+    "FC-1042"
+   ],
+   "notes": "Appears to act as nominee director."
+  },
+  {
+   "name": "Northgate Consulting Ltd",
+   "type": "ORG",
+   "country": "British Virgin Islands",
+   "owns_accounts": [
+    "ACC-30611"
+   ],
+   "subject_of": [
+    "FC-1042"
+   ]
+  },
+  {
+   "name": "Aurora Trading LLC",
+   "type": "ORG",
+   "country": "United Arab Emirates",
+   "owns_accounts": [
+    "ACC-40722"
+   ],
+   "subject_of": [
+    "FC-1042"
+   ]
+  },
+  {
+   "name": "Elena Voss",
+   "type": "PERSON",
+   "country": "Germany",
+   "owns_accounts": [
+    "ACC-50101"
+   ],
+   "subject_of": [
+    "FC-1077"
+   ],
+   "notes": "Holder of the mule collection account."
+  },
+  {
+   "name": "Silverline Textiles GmbH",
+   "type": "ORG",
+   "country": "Germany",
+   "owns_accounts": [
+    "ACC-60208"
+   ],
+   "subject_of": [
+    "FC-1099"
+   ]
+  },
+  {
+   "name": "Tomas Brandt",
+   "type": "PERSON",
+   "country": "Germany",
+   "director_of": [
+    "Silverline Textiles GmbH"
+   ],
+   "subject_of": [
+    "FC-1099"
+   ]
+  }
+ ]
+}
